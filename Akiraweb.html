@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKIRA MODS | OFFICIAL HUB</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-cyan: #00fbff;
+            --dark-bg: #050505;
+            --card-bg: #111111;
+            --accent-red: #ff2a2a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Neón */
+        body::-webkit-scrollbar { width: 10px; }
+        body::-webkit-scrollbar-track { background: #000; }
+        body::-webkit-scrollbar-thumb { 
+            background: var(--neon-cyan); 
+            border-radius: 5px;
+        }
+
+        /* Pantalla de Carga */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; justify-content: center;
+            align-items: center; z-index: 9999;
+        }
+        .loader {
+            width: 50px; height: 50px; border: 5px solid #1a1a1a;
+            border-top: 5px solid var(--neon-cyan); border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid rgba(0, 251, 255, 0.1);
+            box-sizing: border-box;
+        }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: bold; }
+        .logo span { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        .nav-links a {
+            color: white; text-decoration: none; margin-left: 30px;
+            font-size: 13px; text-transform: uppercase; transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            text-align: center; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+            url('https://images.wallpapersden.com/image/download/dark-city-neon-night_bGptZ2aUmZqaraWkpJRmbmdlrWZlbWU.jpg');
+            background-size: cover; background-position: center; border-bottom: 2px solid var(--neon-cyan);
+        }
+        .glitch {
+            font-size: 70px; font-family: 'Orbitron', sans-serif;
+            text-shadow: 3px 3px var(--accent-red), -3px -3px var(--neon-cyan);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+        /* Catálogo de Scripts */
+        .script-section { padding: 100px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; font-family: 'Orbitron', sans-serif; font-size: 32px; margin-bottom: 60px; }
+
+        .script-card {
+            display: flex; background: var(--card-bg); border-radius: 20px;
+            overflow: hidden; margin-bottom: 50px; border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.5s;
+        }
+        .script-card:hover { transform: translateY(-10px); border-color: var(--neon-cyan); }
+
+        .script-image { width: 45%; position: relative; overflow: hidden; }
+        .script-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .script-card:hover .script-image img { transform: scale(1.1); }
+        
+        .badge {
+            position: absolute; top: 20px; left: 20px; background: var(--neon-cyan);
+            color: #000; padding: 5px 15px; font-family: 'Orbitron', sans-serif;
+            font-weight: bold; border-radius: 5px;
+        }
+
+        .script-info { width: 55%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .script-info h3 { font-family: 'Orbitron', sans-serif; color: var(--neon-cyan); margin: 0 0 15px; }
+        .features { display: flex; gap: 10px; margin-bottom: 25px; }
+        .features span { background: rgba(0,251,255,0.1); color: var(--neon-cyan); padding: 5px 10px; border-radius: 5px; font-size: 12px; }
+
+        /* Copy Box */
+        .copy-box { display: flex; background: #000; border: 1px solid #222; border-radius: 8px; padding: 5px; }
+        .copy-box input { flex: 1; background: transparent; border: none; color: #666; padding: 10px; font-family: monospace; outline: none; }
+        .btn-copy { 
+            background: var(--neon-cyan); border: none; padding: 10px 20px; 
+            border-radius: 6px; font-family: 'Orbitron', sans-serif; cursor: pointer; font-weight: bold;
+        }
+
+        /* 99 Noches Section */
+        .upcoming-card {
+            background: rgba(20,20,20,0.5); border: 2px dashed #333;
+            padding: 50px; border-radius: 20px; text-align: center;
+        }
+        .upcoming-card:hover { border-color: var(--accent-red); }
+        .status { color: var(--accent-red); font-weight: bold; letter-spacing: 2px; }
+
+        footer { padding: 40px; text-align: center; border-top: 1px solid #111; color: #444; }
+
+        @media (max-width: 850px) { .script-card { flex-direction: column; } .script-image, .script-info { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div id="preloader"><div class="loader"></div></div>
+
+    <nav class="navbar">
+        <div class="logo">AKIRA <span>MODS</span></div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#proximamente">Próximamente</a>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch">AKIRA SUPREMACY</h1>
+            <p>Control total. Rendimiento extremo. Estilo único.</p>
+            <a href="#scripts" class="btn-main" style="padding: 15px 30px; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; font-family: Orbitron;">VER SCRIPTS</a>
+        </div>
+    </header>
+
+    <section id="scripts" class="script-section">
+        <div class="container">
+            <h2 class="section-title">SCRIPTS ACTIVOS</h2>
+            
+            <div class="script-card">
+                <div class="script-image">
+                    <img src="https://raw.githubusercontent.com/lentesvioleta10-wq/MODS_SAN_ASIS/refs/heads/main/Gemini_Generated_Image_8xtvrw8xtvrw8xtv.png" alt="Preview">
+                    <div class="badge">UNIVERSAL</div>
+                </div>
+                <div class="script-info">
+                    <h3>AKIRA SUPREMACY V3</h3>
+                    <p>Optimizado para darte la mejor experiencia. Incluye Fly, Noclip y el sistema de ESP de Ropa Real corregido.</p>
+                    <div class="features">
+                        <span><i class="fas fa-bolt"></i> Fly</span>
+                        <span><i class="fas fa-ghost"></i> Noclip</span>
+                        <span><i class="fas fa-eye"></i> Real ESP</span>
+                    </div>
+                    <div class="copy-box">
+                        <input type="text" value='loadstring(game:HttpGet("https://raw.githubusercontent.com/lentesvioleta10-wq/MODS_SAN_ASIS/refs/heads/main/Script%20def.lua"))()' id="script1" readonly>
+                        <button onclick="copyToClipboard('script1')" class="btn-copy">COPIAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="proximamente" class="upcoming-card">
+                <i class="fas fa-moon" style="font-size: 40px; color: #333; margin-bottom: 20px;"></i>
+                <h3 style="font-family: Orbitron; color: #555;">99 NOCHES</h3>
+                <p style="color: #666;">Cocinando el bypass y las funciones de supervivencia. Muy pronto.</p>
+                <span class="status">EN DESARROLLO...</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 AKIRA MODS - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+
+    <canvas id="canvas" style="position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.2;"></canvas>
+
+    <script>
+        // Preloader
+        window.onload = () => { setTimeout(() => { document.getElementById('preloader').style.display = 'none'; }, 1000); };
+
+        // Copiado
+        function copyToClipboard(id) {
+            const copyText = document.getElementById(id);
+            copyText.select();
+            navigator.clipboard.writeText(copyText.value);
+            const btn = event.currentTarget;
+            btn.innerHTML = "¡COPIADO!";
+            setTimeout(() => { btn.innerHTML = "COPIAR"; }, 2000);
+        }
+
+        // Partículas de fondo
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.y > canvas.height) this.y = 0;
+            }
+            draw() { ctx.fillStyle = '#00fbff'; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill(); }
+        }
+        for(let i=0; i<80; i++) particles.push(new Particle());
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
